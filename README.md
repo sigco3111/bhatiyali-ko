@@ -2,6 +2,8 @@
 
 You are the river. Drag across the water to bend the current, bring lantern boats to the right ghat, and stitch a kantha quilt from the paths they take.
 
+**Play it now: https://bhatiyali.pplx.app**
+
 ![Bhatiyali cover](docs/cover.png)
 
 Built for the Ultimate AI Game Hackathon by Starfield Labs. It runs in any modern browser, on phone or desktop, with no install, no account and no build step.

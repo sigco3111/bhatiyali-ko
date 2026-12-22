@@ -14,5 +14,9 @@ The art is drawn by code in the style of nakshi kantha, the stitched quilts of B
 
 **Technologies:** Perplexity Computer, Claude Opus 5.6, JavaScript, HTML5 Canvas, Web Audio API, Playwright, Node.js
 
+**Demo link:** https://bhatiyali.pplx.app
+
+**GitHub repository:** https://github.com/mdsakib0090/bhatiyali
+
 **Discord progress post:**
-Hi all, I am building Bhatiyali, a browser game where you play as the river. You drag to bend the current and guide lantern boats home, and drawing a circle makes an eddy that blooms a lotus. It works on phones. Play it here: [GAME LINK]. Is the first level clear without help, and is The Ferry too hard?
+Hi all, I am building Bhatiyali, a browser game where you play as the river. You drag to bend the current and guide lantern boats home, and drawing a circle makes an eddy that blooms a lotus. It works on phones. Play it here: https://bhatiyali.pplx.app. Is the first level clear without help, and is The Ferry too hard?
