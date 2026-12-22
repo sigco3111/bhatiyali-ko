@@ -11,7 +11,7 @@ Built for the Ultimate AI Game Hackathon by Starfield Labs. It runs in any moder
 You need any static file server. With Python installed:
 
 ```sh
-git clone <this repository>
+git clone https://github.com/mdsakib0090/bhatiyali.git
 cd bhatiyali
 python3 -m http.server 8080
 ```
