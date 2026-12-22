@@ -1,91 +1,56 @@
-# Bhatiyali (ভাটিয়ালি)
+# 바티얄리 · Bhatiyali
 
-You are the river. Drag across the water to bend the current, bring lantern boats to the right ghat, and stitch a kantha quilt from the paths they take.
+물길을 직접 그려 등불배를 같은 문양의 선착장으로 보내는 퍼즐 게임입니다. 배가 남긴 궤적은 레벨이 끝나면 칸타 자수 이불 한 장으로 이어집니다. 이 저장소는 [mdsakib0090/bhatiyali](https://github.com/mdsakib0090/bhatiyali)의 비공식 한국어판입니다. [원작 README](README.en.md)도 함께 보존했습니다.
 
-**Play it now: https://bhatiyali.pplx.app**
+## 실제 PC 화면
 
-![Bhatiyali cover](docs/cover.png)
+| 시작 화면 | 첫 강에서 물길 긋기 |
+| --- | --- |
+| ![PC 시작 화면: 벵골어 제목과 한국어 레벨 버튼](docs/ko/title.png) | ![PC 게임 화면: 손으로 그은 물살과 다른 문양의 선착장](docs/ko/river.png) |
 
-Built for the Ultimate AI Game Hackathon by Starfield Labs. It runs in any modern browser, on phone or desktop, with no install, no account and no build step.
+## 플레이 방법
 
-## Run it
+| 동작 | 마우스·터치 | 키보드 |
+| --- | --- | --- |
+| 물길 변경 | 수면을 누른 채 끌기 | 방향키 또는 WASD로 움직이며 Space 누르기 |
+| 소용돌이 만들기 | 배 주변에 닫힌 원 그리기 | Space를 누른 채 원 그리기 |
+| 일시 정지 | 우측 상단 버튼 | P |
+| 재시작·음소거 | 메뉴 버튼 | R·M |
 
-You need any static file server. With Python installed:
+시작부터 7개의 강과 끝없는 몬순에 모두 들어갈 수 있습니다. 세 척을 잃으면 등불이 모두 꺼집니다. 칸타는 결과 화면에서 이미지로 저장할 수 있습니다.
+
+## 구현된 시스템 상세
+
+- **화물과 선착장:** 해·물고기·잎·달의 네 문양과 각자의 색이 함께 표시됩니다. 배마다 맞는 선착장이 있어 색에만 의존하지 않고 구별할 수 있습니다. 강변과 섬의 지형은 항로를 제한합니다.
+- **조수와 가필:** 수면의 물살은 기록된 선을 따라 국소적으로 바뀝니다. 모델에서 바늘 경로 1,500 월드 단위가 조수 한 칸에 해당합니다. 조수는 손을 떼면 초당 0.17, 긋는 동안은 초당 0.05 회복합니다.
+- **원과 연꽃:** 닫힌 원을 그리면 약 3.4초간 회전하는 소용돌이가 생깁니다. 배가 실제로 원을 완성하면 연꽃이 피고, 배 한 척당 최대 세 송이가 반영됩니다. 맵의 고정 소용돌이는 별개로 중심에 배가 빠질 수 있습니다.
+- **점수:** 도착 점수는 `(100 + 연꽃 수 × 150) × 연속 배달 배율`입니다. 연속 배달은 9초 안에 이어야 하며 배율은 5배까지 올라갑니다. 배를 잃으면 연속 배달이 끊깁니다.
+- **강과 장애물:** 차례로 선착장 문양과 위치, 나룻배, 소용돌이, 돌풍이 추가됩니다. 끝없는 몬순에는 마지막 배가 없으며 세 등불을 버틴 시간이 길수록 더 많은 배를 보낼 기회를 얻습니다.
+- **칸타 기록:** 성공하거나 잃은 배의 실제 이동 경로가 결과 자수에 사용됩니다. 원작과 마찬가지로 레벨별 최고 점수는 현재 방문 중에만 유지됩니다.
+
+## 기술 상세
+
+| 파일 | 역할 |
+| --- | --- |
+| `src/config.js`, `src/levels.js` | 물리·점수 상수와 강별 배치·출항·장애물 데이터 |
+| `src/fluid.js`, `src/terrain.js` | 128×72 격자의 흐름 계산, 압력 투영, 섬과 강둑의 경계 |
+| `src/sim.js` | 시드를 사용하는 배·충돌·회전·점수 규칙과 이벤트 |
+| `src/main.js`, `src/render.js` | 입력과 화면, 60 Hz 고정 시뮬레이션, 캔버스 렌더링 |
+| `src/stitch.js`, `src/quilt.js` | 자수 문양과 칸타 이미지 생성 |
+| `src/audio.js` | Web Audio로 연주하는 악기 음색과 효과음 |
+| `src/bot.js`, `tests/` | 입력 획으로 플레이하는 원작 봇과 규칙 테스트 |
+
+흐름은 지형을 반영해 한 번 계산한 기본장과 플레이어에게 반응하는 동적장으로 나뉩니다. 동적장은 반라그랑주 이류와 압력 투영으로 갱신됩니다. 1,600×900 월드는 세로 화면에서는 렌더러가 축을 바꿔 표시합니다. 게임 규칙은 DOM이나 캔버스에 의존하지 않아 같은 코드를 Node에서 테스트할 수 있습니다. 한국어판은 캔버스와 DOM 양쪽에 로컬 한글 폰트를 적용했고, 화물 ID·규칙·좌표·벵골어 표제는 유지했습니다.
+
+## 실행과 확인
 
 ```sh
-git clone https://github.com/mdsakib0090/bhatiyali.git
-cd bhatiyali
 python3 -m http.server 8080
+npm test
 ```
 
-Open http://localhost:8080. Opening `index.html` straight from disk will not work, because browsers block ES modules on `file://`.
+브라우저에서 `http://localhost:8080`을 여세요. ES 모듈을 사용하므로 HTML 파일을 직접 여는 대신 HTTP로 접속해야 합니다. 별도 패키지 설치나 빌드가 필요 없습니다. 원작 자동 테스트 6개를 통과했고 데스크톱에서 시작 화면, 첫 강의 드로잉과 메뉴 열기를 확인했습니다. 한국어판의 모든 레벨을 직접 완주하거나 모바일 실기기에서 검증한 것은 아닙니다.
 
-```sh
-npm test          # game rules, needs Node 18 or newer, no packages to install
-npm run balance   # plays every level with no input and with the bot (a few minutes)
-```
+## 라이선스와 출처
 
-## Play it
-
-| Action | Touch or mouse | Keyboard |
-| --- | --- | --- |
-| Bend the current | Drag on the water | Arrows or WASD, holding Space |
-| Make an eddy | Draw a closed circle | Same |
-| Pause, restart, mute | Pause button | P, R, M |
-
-- Bring each boat to the ghat with the same sign. Losing three boats ends the level.
-- Drawing uses the tide. Lift your finger and it returns.
-- A boat that travels a full loop blooms a lotus, worth 150 extra on arrival.
-- Quick deliveries in a row multiply the score, up to x5.
-- After each level your boats' real paths are sewn into a kantha that you can save as an image.
-
-There are seven rivers and an endless mode. All of them are open from the start.
-
-## How AI was used
-
-| Tool | Model | What it did |
-| --- | --- | --- |
-| Perplexity Computer | Claude Opus 5.6 | Proposed the concept, wrote all the code, tests and level data, designed the interface, ran the browser tests, and wrote this README and the presentation |
-
-The entrant asked for an original game, and the AI agent planned and built it. No image, music or voice generator was used: every picture is drawn by code in `src/stitch.js`, `src/render.js` and `src/quilt.js`, and every sound is synthesised by `src/audio.js`.
-
-Steps where testing changed the design:
-
-- The first version asked players to steer a boat round by hand to bloom a lotus. Simulated finger circles mostly failed, so drawing a closed circle now makes an eddy that spins the boat. A test covers twelve sizes, speeds and directions.
-- A bot (`src/bot.js`) that can only draw strokes, like a player, plays every level. It showed that each of the seven rivers can be won and that doing nothing loses all of them.
-
-The gameplay video is played by that bot.
-
-## How it works
-
-```
-index.html, style.css   screens and layout
-src/config.js           every tuning number
-src/levels.js           levels as plain data
-src/fluid.js            the water: advection and pressure projection on a 128 x 72 grid
-src/terrain.js          banks and islands as distance fields
-src/sim.js              rules: boats, loops, eddies, ferry, storm, scoring
-src/bot.js              the river spirit that plays by itself
-src/render.js           draws the game as embroidery
-src/stitch.js           stitches, signs and motifs
-src/quilt.js            turns a finished run into a kantha
-src/audio.js            plucked string, drone, drum, flute and effects
-src/main.js             input, screens and the fixed 60 Hz loop
-tests/, tools/          rule tests, balance runs, video recorder
-```
-
-- The rules never touch the canvas, page or audio, so the same code runs in Node for tests. A seed and the same strokes always give the same run.
-- The river is split into a fixed current solved once around the islands and a live layer that holds only what the player drew. That keeps the solver light enough for phones.
-- The dashes on the water are not decoration. Each one is carried by the simulated velocity, so what you see is what pushes the boats.
-- The world is always 1600 x 900. Portrait screens swap the axes, so the river runs down the phone with the same rules.
-- On slow devices the renderer lowers stitch count and resolution by itself.
-
-## Credits and earlier work
-
-- Fonts: Atma and Hind Siliguri, both under the SIL Open Font License (see `fonts/`). No other third-party code or assets are used.
-- Nakshi kantha is the stitched quilt tradition of Bangladesh and wider Bengal ([UNESCO archive video](https://ich.unesco.org/en/video/53342)). Bhatiyali is a boatmen's song tradition. The tune in the game is generated live and quotes no existing song.
-- Moving boats with drawn currents has been done before, notably in [Push Back](https://playwanderer.online/game-reviews/push-back) (js13kGames 2019), where one stranded boat is guided home. Bhatiyali was made independently and adds sorting several boats at once, drawn eddies, loop scoring, ferries and storms, and the quilt.
-
-## Licence
-
-Code is under the MIT licence.
+원작 코드는 [MIT](LICENSE)이며 원본 고지와 벵골 문화 배경을 보존했습니다. 원작 제작은 Starfield Labs입니다. Atma, Hind Siliguri 및 한국어 글꼴 Noto Sans KR의 SIL Open Font License 고지는 [`fonts/`](fonts/)에 있습니다.

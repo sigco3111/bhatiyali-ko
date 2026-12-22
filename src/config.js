@@ -31,8 +31,8 @@ export const TUNE = {
 
 // Each cargo has a colour and a shape, so colour is never the only cue.
 export const CARGO = [
-  { id: 'sun', color: '#f0563f', name: 'Sun' },
-  { id: 'fish', color: '#f7b733', name: 'Fish' },
-  { id: 'leaf', color: '#5fc98b', name: 'Leaf' },
-  { id: 'moon', color: '#e79be0', name: 'Moon' },
+  { id: 'sun', color: '#f0563f', name: '해' },
+  { id: 'fish', color: '#f7b733', name: '물고기' },
+  { id: 'leaf', color: '#5fc98b', name: '잎' },
+  { id: 'moon', color: '#e79be0', name: '달' },
 ];

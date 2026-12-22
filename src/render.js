@@ -259,7 +259,7 @@ export class Renderer {
   react(e) {
     const at = (b, extra) => this.fx.push({ x: b.x, y: b.y, t: 0, ...extra });
     if (e.type === 'deliver') at(e.boat, { kind: 'burst', color: CARGO[e.boat.cargo].color, text: `+${e.points}`, life: 1.3 });
-    if (e.type === 'lotus') at(e.lotus, { kind: 'text', text: 'Lotus', life: 1.2 });
+    if (e.type === 'lotus') at(e.lotus, { kind: 'text', text: '연꽃', life: 1.2 });
     if (e.type === 'lose') { at(e.boat, { kind: 'ripple', color: '#ff7a5c', life: 1.1 }); this.shake = still ? 0 : 0.35; }
   }
 
@@ -327,7 +327,7 @@ export class Renderer {
       }
       if (f.kind === 'ripple') for (const r of [30, 60, 95]) run(ctx, f.color, 5, [12, 12], (c) => c.arc(f.x, f.y, r * (0.5 + u), 0, TAU), null);
       if (f.text) this.upright(ctx, Math.min(f.x, WORLD.w - 80), this.portrait ? Math.max(130, Math.min(770, f.y)) : Math.max(205, f.y), (c) => {
-        c.font = `700 ${40 * Math.min(1.5, this.big * 1.1)}px Atma`; c.textAlign = 'center';
+        c.font = `700 ${40 * Math.min(1.5, this.big * 1.1)}px Atma, KoreanUI`; c.textAlign = 'center';
         c.lineWidth = 9; c.lineJoin = 'round'; c.strokeStyle = THREAD.riverDeep; c.fillStyle = THREAD.cream;
         c.strokeText(f.text, 0, -62 - u * 34); c.fillText(f.text, 0, -62 - u * 34);
       });

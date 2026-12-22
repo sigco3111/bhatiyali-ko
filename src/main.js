@@ -49,9 +49,9 @@ function updateHud(force) {
   if (force || key !== hudKey) {
     hudKey = key;
     $('lanterns').innerHTML = [0, 1, 2].map((i) => `<i class="${i < sim.lives ? '' : 'out'}"></i>`).join('');
-    $('lanterns').setAttribute('aria-label', `${sim.lives} lanterns left`);
+    $('lanterns').setAttribute('aria-label', `남은 등불 ${sim.lives}개`);
     $('score').textContent = sim.score;
-    $('progress').textContent = (Number.isFinite(total) ? `Boats ${done}/${total}` : `Home ${sim.delivered}`) + (sim.combo > 1 ? `  x${sim.combo}` : '');
+    $('progress').textContent = (Number.isFinite(total) ? `배 ${done}/${total}척` : `도착 ${sim.delivered}척`) + (sim.combo > 1 ? `  x${sim.combo}` : '');
   }
   $('tide').firstElementChild.style.transform = `scaleX(${sim.tide.toFixed(3)})`;
   $('tide').classList.toggle('low', sim.tide < 0.22);
@@ -60,11 +60,11 @@ function updateHud(force) {
 function finish() {
   const won = sim.status === 'won', b = best[index], stars = sim.stars(), record = sim.score > b.score;
   b.stars = Math.max(b.stars, stars); b.score = Math.max(b.score, sim.score);
-  $('verdict').textContent = sim.level.endless ? 'The monsoon wins, for now' : won ? ['', 'Home at last', 'A steady river', 'Every lantern home'][stars] : 'The lanterns went out';
+  $('verdict').textContent = sim.level.endless ? '이번에는 몬순을 이기지 못했어요' : won ? ['', '마침내 도착했어요', '물길이 순조로웠어요', '등불배가 모두 도착했어요'][stars] : '등불이 모두 꺼졌어요';
   drawQuilt($('quilt'), sim);
   const n = sim.lotuses.length;
-  $('tally').textContent = `${sim.score} points${record && sim.score ? ', your best' : ''}. ${sim.delivered}\u00a0${sim.delivered === 1 ? 'boat' : 'boats'}\u00a0home, ${n}\u00a0${n === 1 ? 'lotus' : 'lotuses'}.`;
-  $('next').textContent = won && index < LEVELS.length - 1 ? 'Next river' : 'Try again';
+  $('tally').textContent = `${sim.score}점${record && sim.score ? ' (최고 기록)' : ''} · 배 ${sim.delivered}척 도착 · 연꽃 ${n}송이`;
+  $('next').textContent = won && index < LEVELS.length - 1 ? '다음 강' : '다시 도전';
   $('replay').hidden = !won;
   buildLevels(); show('result');
 }
@@ -84,10 +84,10 @@ function buildLevels() {
 
 function buildRules() {
   const rows = [
-    ['Drag across the water. The current follows your finger and carries the boats.', (c) => { c.strokeStyle = '#2b5f94'; c.lineWidth = 4; c.lineCap = 'round'; for (const y of [-11, 0, 11]) { c.beginPath(); c.moveTo(-16, y + 4); c.quadraticCurveTo(-4, y - 9, 6, y); c.quadraticCurveTo(12, y + 5, 17, y - 2); c.stroke(); } }],
-    ['Match the sign on the boat to the ghat. Three boats lost and the lanterns go out.', (c) => { c.fillStyle = CARGO[0].color; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); sign(c, 'sun', 13, THREAD.ink); }],
-    ['Draw a circle around a boat to spin it. A full loop blooms a lotus, worth 150 on arrival.', (c) => lotus(c, 21, '#d4577f')],
-    ['Deliver quickly, one after another, to multiply your score.', (c) => { c.font = '700 27px Atma'; c.textAlign = 'center'; c.fillStyle = THREAD.red; c.fillText('x5', 0, 9); }],
+    ['물 위를 쓸어 보세요. 손가락이 지나간 방향으로 물이 흐르며 배를 밀어요.', (c) => { c.strokeStyle = '#2b5f94'; c.lineWidth = 4; c.lineCap = 'round'; for (const y of [-11, 0, 11]) { c.beginPath(); c.moveTo(-16, y + 4); c.quadraticCurveTo(-4, y - 9, 6, y); c.quadraticCurveTo(12, y + 5, 17, y - 2); c.stroke(); } }],
+    ['배와 같은 문양이 있는 선착장으로 보내세요. 배 세 척을 잃으면 등불이 모두 꺼져요.', (c) => { c.fillStyle = CARGO[0].color; c.beginPath(); c.arc(0, 0, 20, 0, 7); c.fill(); sign(c, 'sun', 13, THREAD.ink); }],
+    ['배 주위에 원을 그리세요. 한 바퀴를 돌면 연꽃이 피고, 배 도착 시 150점을 더 받아요.', (c) => lotus(c, 21, '#d4577f')],
+    ['배를 연달아 빠르게 데려오면 점수 배율이 올라가요.', (c) => { c.font = '700 27px Atma'; c.textAlign = 'center'; c.fillStyle = THREAD.red; c.fillText('x5', 0, 9); }],
   ];
   $('rules').replaceChildren(...rows.map(([text, draw]) => {
     const li = document.createElement('li'), c = document.createElement('canvas'), p = document.createElement('span');
@@ -97,7 +97,7 @@ function buildRules() {
   }));
 }
 
-function setMuted(m) { sound.setMuted(m); for (const id of ['sound', 'sound2']) $(id).textContent = m ? 'Sound off' : 'Sound on'; }
+function setMuted(m) { sound.setMuted(m); for (const id of ['sound', 'sound2']) $(id).textContent = m ? '소리 꺼짐' : '소리 켜짐'; }
 
 function movePen(x, y, draw) {
   x = Math.max(view.x0, Math.min(view.x1, x)); y = Math.max(40, Math.min(WORLD.h - 40, y));

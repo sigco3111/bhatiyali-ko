@@ -1,3 +1,4 @@
+@font-face { font-family: KoreanUI; src: url(fonts/korean.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Atma; src: url(fonts/atma-bengali-700-normal.woff2) format('woff2'); font-weight: 700; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D; font-display: swap; }
 @font-face { font-family: Atma; src: url(fonts/atma-latin-700-normal.woff2) format('woff2'); font-weight: 700; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D; font-display: swap; }
 @font-face { font-family: Atma; src: url(fonts/atma-latin-600-normal.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D; font-display: swap; }
@@ -6,7 +7,7 @@
 
 :root {
   --cloth: #f3e6cb; --cream: #fff6df; --ink: #33211a; --soft: #674b3c; --red: #b52d24; --red-deep: #8c1f18; --river: #17375c;
-  --display: Atma, 'Trebuchet MS', sans-serif; --body: 'Hind Siliguri', 'Segoe UI', sans-serif;
+  --display: Atma, 'Trebuchet MS', KoreanUI, sans-serif; --body: 'Hind Siliguri', 'Segoe UI', KoreanUI, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--river); color: var(--ink); font: 500 17px/1.45 var(--body); }
@@ -82,3 +83,5 @@ body[data-screen='paused'] #river, body[data-screen='result'] #river, body[data-
   #quilt { grid-row: 1 / 5; } #hud > * { height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+#hint, #levels button { word-break: keep-all; overflow-wrap: break-word; }

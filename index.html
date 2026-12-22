@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Bhatiyali: You Are the River</title>
-  <meta name="description" content="Bend the current, bring lantern boats home, and stitch a kantha quilt with every voyage. A free browser game.">
+  <title>바티얄리: 당신은 강입니다</title>
+  <meta name="description" content="물길을 바꿔 등불배를 데려오고, 항해의 궤적으로 칸타 이불을 수놓는 무료 브라우저 게임입니다.">
   <meta name="theme-color" content="#f3e6cb">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/atma-bengali-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -12,54 +12,54 @@
 </head>
 <body data-screen="title">
   <main>
-    <canvas id="river" aria-label="The river. Drag on the water to bend the current."></canvas>
+    <canvas id="river" aria-label="강. 물 위를 끌어서 물길을 바꾸세요."></canvas>
 
     <div id="hud" aria-live="off">
-      <div class="lanterns" id="lanterns" role="img" aria-label="3 lanterns left"></div>
+      <div class="lanterns" id="lanterns" role="img" aria-label="남은 등불 3개"></div>
       <div class="count"><b id="score">0</b><span id="progress"></span></div>
-      <button class="square" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <button class="square" id="pause" aria-label="일시 정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
     </div>
-    <div id="tide" role="img" aria-label="Tide"><i></i><span>Tide</span></div>
+    <div id="tide" role="img" aria-label="조수"><i></i><span>조수</span></div>
     <p id="hint" role="status"></p>
 
     <section id="title" class="screen">
       <div class="patch">
-        <h1><span lang="bn">ভাটিয়ালি</span><small>Bhatiyali</small></h1>
-        <p class="lead">You are the river. Bend the current and bring the lantern boats home.</p>
-        <button class="primary" id="play">Play</button>
-        <nav id="levels" aria-label="Choose a level"></nav>
-        <div class="row"><button class="link" id="how">How to play</button><button class="link" id="sound">Sound on</button></div>
+        <h1><span lang="bn">ভাটিয়ালি</span><small>바티얄리</small></h1>
+        <p class="lead">당신은 강입니다. 물길을 바꿔 등불배를 선착장으로 데려오세요.</p>
+        <button class="primary" id="play">시작</button>
+        <nav id="levels" aria-label="레벨 고르기"></nav>
+        <div class="row"><button class="link" id="how">플레이 방법</button><button class="link" id="sound">소리 켜짐</button></div>
       </div>
     </section>
 
     <section id="help" class="screen" hidden>
       <div class="patch">
-        <h2>How to play</h2>
+        <h2>플레이 방법</h2>
         <ul class="rules" id="rules"></ul>
-        <p class="keys">Keyboard: arrows or WASD move the needle, hold Space to draw. P pauses, R restarts, M mutes.</p>
-        <button class="primary" id="closehelp">Got it</button>
+        <p class="keys">방향키나 WASD로 바늘을 움직이고 Space를 누른 채 물길을 그리세요. P 일시 정지 · R 다시 시작 · M 음소거.</p>
+        <button class="primary" id="closehelp">확인</button>
       </div>
     </section>
 
     <section id="paused" class="screen" hidden>
       <div class="patch small">
-        <h2>Paused</h2>
-        <button class="primary" id="resume">Resume</button>
-        <div class="row"><button class="link" id="again">Restart</button><button class="link" id="sound2">Sound on</button><button class="link" id="home">All levels</button></div>
+        <h2>일시 정지</h2>
+        <button class="primary" id="resume">계속</button>
+        <div class="row"><button class="link" id="again">다시 시작</button><button class="link" id="sound2">소리 켜짐</button><button class="link" id="home">레벨 목록</button></div>
       </div>
     </section>
 
     <section id="result" class="screen" hidden>
       <div class="patch wide">
         <h2 id="verdict"></h2>
-        <canvas id="quilt" role="img" aria-label="The kantha quilt stitched by your boats"></canvas>
+        <canvas id="quilt" role="img" aria-label="배의 궤적으로 수놓은 칸타 이불"></canvas>
         <p id="tally"></p>
-        <button class="primary" id="next">Next river</button>
-        <div class="row"><button class="link" id="replay">Play again</button><button class="link" id="save">Save my kantha</button><button class="link" id="home2">All levels</button></div>
+        <button class="primary" id="next">다음 강</button>
+        <div class="row"><button class="link" id="replay">다시 플레이</button><button class="link" id="save">칸타 이미지 저장</button><button class="link" id="home2">레벨 목록</button></div>
       </div>
     </section>
   </main>
-  <noscript>Bhatiyali needs JavaScript to run.</noscript>
+  <noscript>바티얄리를 실행하려면 자바스크립트를 켜야 합니다.</noscript>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>
