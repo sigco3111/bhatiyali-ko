@@ -1,0 +1,58 @@
+name: Korean GitHub Pages
+on: workflow_dispatch
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'sigco3111/bhatiyali-ko' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      source: ${{ steps.import.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: import
+        name: Verify and apply the Korean source patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=10edfb8a034728f9b91da1527501ea7fdee5ef84
+          patch=bhatiyali-source-import.patch
+          git merge-base --is-ancestor "$base" HEAD
+          actual=$(git diff --name-only "$base" HEAD)
+          expected=$'.github/workflows/pages.yml\nbhatiyali-source-import.patch'
+          test "$actual" = "$expected"
+          printf 'd295b6d6d53ebb0b005df8a7631002800b9b3cd8eada1a107fb4813cba5f771f  %s\n' "$patch" | sha256sum -c
+          git apply --index --check "$patch"
+          git apply --index "$patch"
+          git rm "$patch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add the Korean edition'
+          git push origin HEAD:refs/heads/main
+          printf 'source=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: import
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ needs.import.outputs.source }}
+      - run: node --test tests/*.test.js
+      - run: mkdir -p _site && cp -r index.html style.css icon.svg LICENSE fonts src _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deploy
