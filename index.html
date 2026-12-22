@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bhatiyali: You Are the River</title>
+  <meta name="description" content="Bend the current, bring lantern boats home, and stitch a kantha quilt with every voyage. A free browser game.">
+  <meta name="theme-color" content="#f3e6cb">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/atma-bengali-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="title">
+  <main>
+    <canvas id="river" aria-label="The river. Drag on the water to bend the current."></canvas>
+
+    <div id="hud" aria-live="off">
+      <div class="lanterns" id="lanterns" role="img" aria-label="3 lanterns left"></div>
+      <div class="count"><b id="score">0</b><span id="progress"></span></div>
+      <button class="square" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+    </div>
+    <div id="tide" role="img" aria-label="Tide"><i></i><span>Tide</span></div>
+    <p id="hint" role="status"></p>
+
+    <section id="title" class="screen">
+      <div class="patch">
+        <h1><span lang="bn">ভাটিয়ালি</span><small>Bhatiyali</small></h1>
+        <p class="lead">You are the river. Bend the current and bring the lantern boats home.</p>
+        <button class="primary" id="play">Play</button>
+        <nav id="levels" aria-label="Choose a level"></nav>
+        <div class="row"><button class="link" id="how">How to play</button><button class="link" id="sound">Sound on</button></div>
+      </div>
+    </section>
+
+    <section id="help" class="screen" hidden>
+      <div class="patch">
+        <h2>How to play</h2>
+        <ul class="rules" id="rules"></ul>
+        <p class="keys">Keyboard: arrows or WASD move the needle, hold Space to draw. P pauses, R restarts, M mutes.</p>
+        <button class="primary" id="closehelp">Got it</button>
+      </div>
+    </section>
+
+    <section id="paused" class="screen" hidden>
+      <div class="patch small">
+        <h2>Paused</h2>
+        <button class="primary" id="resume">Resume</button>
+        <div class="row"><button class="link" id="again">Restart</button><button class="link" id="sound2">Sound on</button><button class="link" id="home">All levels</button></div>
+      </div>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <div class="patch wide">
+        <h2 id="verdict"></h2>
+        <canvas id="quilt" role="img" aria-label="The kantha quilt stitched by your boats"></canvas>
+        <p id="tally"></p>
+        <button class="primary" id="next">Next river</button>
+        <div class="row"><button class="link" id="replay">Play again</button><button class="link" id="save">Save my kantha</button><button class="link" id="home2">All levels</button></div>
+      </div>
+    </section>
+  </main>
+  <noscript>Bhatiyali needs JavaScript to run.</noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

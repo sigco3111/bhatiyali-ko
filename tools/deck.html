@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Bhatiyali: presentation</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+@page { size: 1280px 720px; margin: 0; }
+html, body { height: auto; overflow: visible; background: none; user-select: text; }
+.s { position: relative; width: 1280px; height: 720px; overflow: hidden; break-after: page; background: var(--cloth); padding: 64px 72px; font-size: 24px; line-height: 1.42; }
+.s:last-child { break-after: auto; }
+.s::after { content: ''; position: absolute; inset: 20px; border: 3px dashed var(--red); border-radius: 4px; pointer-events: none; }
+.s h2 { font-size: 50px; margin-bottom: 22px; }
+.s img { display: block; border-radius: 4px; }
+.cover { padding: 0; } .cover::after { display: none; } .cover img { width: 1280px; height: 720px; object-fit: cover; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; } .two img { width: 100%; box-shadow: 0 4px 16px rgba(51,33,26,.35); }
+.s p + p { margin-top: 16px; } .s ul { padding-left: 24px; } .s li { margin-bottom: 11px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 26px; } .grid img { width: 100%; } .grid p { font-size: 20px; line-height: 1.3; margin-top: 8px; } .grid b { color: var(--red); }
+table { border-collapse: collapse; width: 100%; font-size: 22px; } td { padding: 11px 14px 11px 0; border-top: 2px dashed #b99c6b; vertical-align: top; } td:first-child { font-weight: 600; width: 200px; }
+a { color: var(--river); } small { font-size: 18px; color: var(--soft); display: block; margin-top: 18px; line-height: 1.4; }
+.s { font-size: 27px; } .two { grid-template-columns: 1fr 1.32fr; } .two.l { grid-template-columns: 1.32fr 1fr; } .grid p { font-size: 22px; } td { font-size: 24px; padding-top: 11px; padding-bottom: 11px; }
+</style>
+<section class="s cover"><img src="../docs/cover.png" alt="Bhatiyali cover"></section>
+<section class="s"><h2>You do not steer the boats. You are the river.</h2><div class="two"><div>
+<p>Lantern boats drift down a river of blue cloth. Each carries a sign, and each sign has one ghat.</p>
+<p>You drag across the water to bend the current. The boats go where the water goes, so one stroke can help one boat and spoil another.</p>
+<p>The look comes from nakshi kantha, the stitched quilts of Bangladesh. The name comes from bhatiyali, the songs of its boatmen.</p></div>
+<img src="../docs/shot-current.jpg" alt="A drawn current carrying a boat past an island"></div></section>
+<section class="s"><h2>One gesture, three uses</h2><div class="two l"><img src="../docs/shot-lotus.jpg" alt="An eddy spinning a boat"><ul>
+<li><b>Drag</b> to push water. The current fades, so timing matters.</li>
+<li><b>Draw a circle</b> to leave an eddy. It holds a boat and spins it.</li>
+<li><b>Complete a loop</b> and a lotus blooms, worth 150 extra if the boat gets home.</li>
+<li>Drawing spends the tide. Lift your finger and it returns.</li>
+<li>Quick deliveries in a row multiply the score, up to x5. Three lost boats end the run.</li></ul></div></section>
+<section class="s"><h2>Seven rivers and an endless monsoon</h2><div class="grid">
+<div><img src="../docs/shot-ferry.jpg" alt="The ferry"><p><b>The Ferry</b> crosses on its own schedule and stops for nobody.</p></div>
+<div><img src="../docs/shot-ghurni.jpg" alt="A whirlpool"><p><b>Ghurni</b> is a whirlpool. Its eye sinks boats, its rim turns them.</p></div>
+<div><img src="../docs/shot-storm.jpg" alt="Storm wind"><p><b>Baishakhi Storm</b> shoves every sail sideways.</p></div></div>
+<p style="margin-top:30px">Every level is open from the start. The game plays by touch, mouse or keyboard, and the river turns to run down the screen on a phone held upright.</p></section>
+<section class="s"><h2>Your run becomes a quilt</h2><div class="two" style="grid-template-columns:1.85fr 1fr"><img src="../docs/shot-quilt.png" alt="A finished kantha"><div>
+<p>After each level the real path of every boat is sewn onto cream cloth, in the colour of its cargo.</p><p>Loops become lotuses. Lost boats leave a faint thread. No two runs make the same kantha, and players can save theirs as an image.</p></div></div></section>
+<section class="s"><h2>How it is built</h2><table>
+<tr><td>Water</td><td>A fluid solver on a 128 x 72 grid. The river's own current is solved once around the islands, and only what the player draws is simulated live.</td></tr>
+<tr><td>Rules</td><td>Kept apart from drawing, page and sound, at a fixed 60 steps a second. The same seed and strokes always give the same run.</td></tr>
+<tr><td>Art</td><td>Every stitch is drawn by code. The dashes on the water follow the simulated current, so the picture is also the information.</td></tr>
+<tr><td>Sound</td><td>Plucked string, drone, drum and flute are synthesised live. The flute sings while you draw.</td></tr>
+<tr><td>Tests</td><td>Rule tests in Node, browser play tests, and a bot that uses strokes only and plays every level.</td></tr></table>
+<small>JavaScript, Canvas 2D and Web Audio. No game engine or packages. Fonts: Atma and Hind Siliguri, SIL Open Font License.</small></section>
+<section class="s"><h2>How AI was used</h2><table>
+<tr><td>Tool and model</td><td>Perplexity Computer, running Claude Opus 5.6</td></tr>
+<tr><td>What it did</td><td>Proposed the concept and wrote the code, levels, tests, interface, README and this presentation. It also played the game in a browser to check it.</td></tr>
+<tr><td>What testing changed</td><td>Looping a boat by hand mostly failed in simulated play. Drawing a circle now makes an eddy that does the turning, and a test covers twelve kinds of circle.</td></tr>
+<tr><td>Not used</td><td>No image, music or voice generator, and no assets from other games.</td></tr></table>
+<small>Earlier work: moving boats with drawn currents appears in <a href="https://playwanderer.online/game-reviews/push-back">Push Back (https://playwanderer.online/game-reviews/push-back)</a>, a 2019 puzzle about one stranded boat. Bhatiyali was made independently and adds sorting several boats, eddies, loop scoring, hazards and the quilt. Nakshi kantha: <a href="https://ich.unesco.org/en/video/53342">UNESCO archive (https://ich.unesco.org/en/video/53342)</a>.</small></section>
+</html>
